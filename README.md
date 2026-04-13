@@ -15,7 +15,6 @@ Bu depo, Teknofest 2026 yarışması için geliştirilen "Şahin Gözü" projesi
 
 | Klasör | Açıklama |
 |---|---|
-| `/src` | Projenin ana kaynak kodları (YOLO, SLAM, ve entegrasyon betikleri). |
 | `/models` | Yapay zeka model mimarileri ve konfigürasyon dosyaları (Ağırlıklar dış bağlantıdadır). |
 | `/data` | Veri işleme betikleri ve etiketleme (annotation) şablonları. |
 | `/docs` | Ön Tasarım Raporu (ÖTR) ve sistem mimarisi dokümantasyonları. |
