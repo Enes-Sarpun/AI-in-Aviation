@@ -1,4 +1,4 @@
-# 🦅 Şahin Gözü (Falcon Eye) - Teknofest 2026 Havacılıkta Yapay Zeka
+# 🦅 Şahin Gözü  - Teknofest 2026 Havacılıkta Yapay Zeka
 
 **Takım:** from Duzce import University (Takım ID: 799055)
 **Kategori:** Havacılıkta Yapay Zeka (AI in Aviation)
