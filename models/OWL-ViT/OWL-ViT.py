@@ -1,10 +1,10 @@
 import torch
 import cv2
-import numpy as np
 import os
 from PIL import Image
 from transformers import BlipProcessor, BlipForConditionalGeneration
 from transformers import Owlv2Processor, Owlv2ForObjectDetection
+
 
 class SahinGozuKahin:
     def __init__(self):
