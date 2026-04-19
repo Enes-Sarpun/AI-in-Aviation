@@ -8,7 +8,7 @@ from transformers import Owlv2Processor, Owlv2ForObjectDetection
 
 class SahinGozuKahin:
     def __init__(self):
-        print("🚀 Şahin Gözü Sistemleri Başlatılıyor...")
+        print("initializing model")
         
         # Cihaz seçimi (Ekran kartın varsa onu kullanır, yoksa işlemciye geçer)
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
