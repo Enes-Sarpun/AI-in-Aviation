@@ -1,7 +1,7 @@
 # 🦅 Şahin Gözü  - Teknofest 2026 Havacılıkta Yapay Zeka
 
-**Takım:** from Duzce import University (Takım ID: 799055)
-**Kategori:** Havacılıkta Yapay Zeka (AI in Aviation)
+**Takım:** from Duzce import University 
+**Kategori:** Havacılıkta Yapay Zeka 
 
 Bu depo, Teknofest 2026 yarışması için geliştirilen "Şahin Gözü" projesinin kaynak kodlarını, model mimarilerini ve dokümantasyonunu içermektedir. Projemiz, otonom hava araçları için zorlu hava ve zemin koşullarında yüksek hassasiyetli nesne tespiti, pozisyon kestirimi ve hedef sınıflandırması yapmayı amaçlamaktadır.
 
