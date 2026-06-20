@@ -1,0 +1,78 @@
+# ================================================
+# Teknofest - AI in Aviation | .gitignore
+# ================================================
+
+# ── Veri setleri (buyuk dosyalar, Git'te tutulmuyor) ──
+models/training/data/
+models/training/dataset/
+models/training/viz_output/
+models/training/runs/
+models/Albumentations/data/
+models/OWL-ViT/Drone/
+models/OWL-ViT/Referans_Görseller/
+
+# ── Model agirliklari ──
+*.pt
+*.onnx
+*.engine
+*.trt
+
+# ── Python sanal ortamlar (her isim, her derinlik) ──
+venv/
+venv/lib
+.venv/
+env/
+.env/
+virtualenv/
+.virtualenv/
+Venv/
+ENV/
+venv*/
+# Sanal ortam icindeki tum lib klasorleri (Lib, lib, site-packages)
+**/Lib/site-packages/
+**/lib/python*/
+**/Scripts/
+**/Include/
+pyvenv.cfg
+
+# ── Python cache ──
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ── Jupyter ──
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# ── IDE / Editor ──
+.vscode/
+.idea/
+*.code-workspace
+.cursor/
+*.suo
+*.user
+
+# ── Cikti / Log ──
+*.log
+results.csv
+runs/
+*.csv
+
+# ── OS ──
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# Ek garanti yoksaymalar
+**/data/
+**/dataset/
+**/runs/
+**/viz_output/

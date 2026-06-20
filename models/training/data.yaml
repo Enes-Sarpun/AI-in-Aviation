@@ -1,0 +1,9 @@
+names:
+  0: Tasit
+  1: Insan
+  2: UAP
+  3: UAI
+nc: 4
+path: C:\Users\kingm\OneDrive\Masaüstü\Teknofest\AI in Aviation\models\YOLO\dataset
+train: train/images
+val: val/images
