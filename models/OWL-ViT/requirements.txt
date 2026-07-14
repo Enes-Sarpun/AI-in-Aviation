@@ -1,5 +1,5 @@
 # ============================================
-# Teknofest Görev 3 — OWL-ViT Bağımlılıkları
+# Teknofest Görev 3 — OWL-ViT & API Bağımlılıkları
 # ============================================
 # pip install -r requirements.txt
 
@@ -12,3 +12,7 @@ transformers>=4.40.0
 Pillow>=10.0.0
 opencv-python>=4.8.0
 numpy>=1.24.0
+
+# API Haberleşme ve Ortam Değişkenleri
+requests>=2.31.0
+python-dotenv>=1.0.0
