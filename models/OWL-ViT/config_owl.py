@@ -51,8 +51,9 @@ DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
 # --- Text-guided (BİRİNCİL karar verici) ---
 # Bir karede hedef "var" sayılması için gereken minimum text skoru.
-# Pozitif kareler ≥0.45, negatif kareler ≤0.28 → 0.30 güvenli ayrım.
-TEXT_SCORE_THRESH = 0.30
+# ÖTR akış şemasındaki karar eşiği: %35. Test setindeki ayrım aralığının
+# içindedir (pozitif kareler ≥0.45, negatif kareler ≤0.28).
+TEXT_SCORE_THRESH = 0.35
 
 # --- Image-guided (İKİNCİL / teyit) ---
 # Image-guided ham havuz ön filtresi (yalnızca teyit amaçlı kullanılır).
