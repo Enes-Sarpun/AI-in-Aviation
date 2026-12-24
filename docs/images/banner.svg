@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" role="img" aria-label="Şahin Gözü - kuş bakışı görüntüde taşıt, insan, UAP ve UAİ tespiti">
+<defs>
+<linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#0b1a24"/><stop offset=".45" stop-color="#0b1a24"/><stop offset=".62" stop-color="#0b1a24" stop-opacity="0"/></linearGradient>
+<clipPath id="r"><rect width="1280" height="400" rx="16"/></clipPath>
+<style>
+.t{font-family:'Segoe UI',Ubuntu,'Helvetica Neue',Arial,sans-serif}
+.m{font-family:ui-monospace,Consolas,'DejaVu Sans Mono',monospace;font-size:14px;font-weight:700}
+.p{stroke-dasharray:10 9;animation:d 1.6s linear infinite}
+@keyframes d{to{stroke-dashoffset:-19}}
+@media (prefers-reduced-motion:reduce){.p{animation:none}}
+</style></defs>
+<g clip-path="url(#r)"><rect width="1280" height="400" fill="#1d3b36"/>
+<rect x="560" y="-20" width="250" height="170" fill="#234840" transform="rotate(-6 640 200)"/>
+<rect x="820" y="-20" width="210" height="150" fill="#1a3530" transform="rotate(-6 640 200)"/>
+<rect x="1050" y="-20" width="260" height="190" fill="#28503f" transform="rotate(-6 640 200)"/>
+<rect x="560" y="270" width="230" height="160" fill="#1a3530" transform="rotate(-6 640 200)"/>
+<rect x="1010" y="260" width="300" height="170" fill="#234840" transform="rotate(-6 640 200)"/>
+<circle cx="1063" cy="291" r="12" fill="#38755a"/>
+<circle cx="1062" cy="265" r="12" fill="#2a5a49"/>
+<circle cx="794" cy="99" r="12" fill="#2a5a49"/>
+<circle cx="1087" cy="327" r="10" fill="#2f6650"/>
+<circle cx="910" cy="77" r="6" fill="#2a5a49"/>
+<circle cx="1249" cy="26" r="10" fill="#38755a"/>
+<circle cx="1063" cy="339" r="11" fill="#2a5a49"/>
+<circle cx="1238" cy="12" r="12" fill="#2a5a49"/>
+<circle cx="664" cy="35" r="6" fill="#2f6650"/>
+<circle cx="1016" cy="287" r="12" fill="#2f6650"/>
+<circle cx="895" cy="20" r="6" fill="#2a5a49"/>
+<circle cx="995" cy="39" r="6" fill="#2a5a49"/>
+<circle cx="600" cy="114" r="7" fill="#2f6650"/>
+<circle cx="674" cy="294" r="11" fill="#2f6650"/>
+<circle cx="940" cy="12" r="9" fill="#2f6650"/>
+<circle cx="737" cy="131" r="11" fill="#2f6650"/>
+<circle cx="611" cy="35" r="9" fill="#38755a"/>
+<circle cx="781" cy="354" r="10" fill="#2f6650"/>
+<circle cx="1058" cy="265" r="7" fill="#2a5a49"/>
+<circle cx="1259" cy="201" r="6" fill="#38755a"/>
+<circle cx="600" cy="143" r="12" fill="#2a5a49"/>
+<circle cx="911" cy="15" r="7" fill="#2f6650"/>
+<circle cx="1003" cy="313" r="11" fill="#2a5a49"/>
+<circle cx="702" cy="26" r="7" fill="#2f6650"/>
+<circle cx="609" cy="317" r="8" fill="#38755a"/>
+<circle cx="995" cy="42" r="6" fill="#2f6650"/>
+<circle cx="615" cy="312" r="8" fill="#38755a"/>
+<circle cx="1237" cy="237" r="7" fill="#2a5a49"/>
+<circle cx="1095" cy="299" r="7" fill="#38755a"/>
+<circle cx="787" cy="326" r="7" fill="#38755a"/>
+<circle cx="794" cy="86" r="11" fill="#2a5a49"/>
+<circle cx="1218" cy="45" r="9" fill="#2f6650"/>
+<circle cx="706" cy="60" r="6" fill="#2a5a49"/>
+<circle cx="1030" cy="310" r="9" fill="#38755a"/>
+<circle cx="670" cy="69" r="7" fill="#38755a"/>
+<circle cx="1172" cy="339" r="12" fill="#2a5a49"/>
+<circle cx="1229" cy="42" r="8" fill="#2f6650"/>
+<circle cx="616" cy="40" r="8" fill="#38755a"/>
+<g transform="rotate(-6 640 200)"><rect x="300" y="178" width="1100" height="72" fill="#3b4a52"/><path d="M300 214H1400" stroke="#d9dfd8" stroke-width="3" stroke-dasharray="26 20"/></g>
+<g transform="translate(760 183.4) rotate(-6)"><rect x="-27" y="-12" width="54" height="24" rx="6" fill="#e8ece6"/><rect x="-10" y="-9" width="22" height="18" rx="3" fill="#0b1a24" opacity=".55"/></g>
+<g transform="translate(1080 185.8) rotate(-6)"><rect x="-27" y="-12" width="54" height="24" rx="6" fill="#d9573f"/><rect x="-10" y="-9" width="22" height="18" rx="3" fill="#0b1a24" opacity=".55"/></g>
+<circle cx="895" cy="315" r="48" fill="#2c6fb7"/><circle cx="895" cy="315" r="40" fill="none" stroke="#fff" stroke-width="3"/><text class="t" x="895" y="325" text-anchor="middle" font-size="28" font-weight="800" fill="#fff">UAP</text>
+<circle cx="1120" cy="78" r="48" fill="#c8402f"/><circle cx="1120" cy="78" r="40" fill="none" stroke="#fff" stroke-width="3"/><text class="t" x="1120" y="88" text-anchor="middle" font-size="28" font-weight="800" fill="#fff">UAİ</text>
+<ellipse cx="1065" cy="322" rx="9" ry="5.5" fill="#f3d9b1"/><circle cx="1065" cy="322" r="4" fill="#3a2a20"/>
+<path class="p" d="M620 78C720 30 860 60 925 130S980 272 1070 272S1190 244 1238 284" fill="none" stroke="#7fe3c4" stroke-width="3" opacity=".9"/><circle cx="1238" cy="284" r="6" fill="#7fe3c4"/>
+<rect x="724" y="159.4" width="72" height="48" fill="none" stroke="#ffc94d" stroke-width="3"/><rect x="722.5" y="137.4" width="140" height="22" fill="#ffc94d"/><text class="m" x="729" y="153.4" fill="#0b1a24">Taşıt · duruyor</text>
+<rect x="1044" y="161.8" width="72" height="48" fill="none" stroke="#ffc94d" stroke-width="3"/><rect x="1042.5" y="209.8" width="158" height="22" fill="#ffc94d"/><text class="m" x="1049" y="225.8" fill="#0b1a24">Taşıt · hareketli</text>
+<rect x="1049" y="308" width="32" height="28" fill="none" stroke="#7fe3c4" stroke-width="3"/><rect x="1047.5" y="336" width="54" height="22" fill="#7fe3c4"/><text class="m" x="1054" y="352" fill="#0b1a24">İnsan</text>
+<rect x="842" y="262" width="106" height="106" fill="none" stroke="#8fc4ff" stroke-width="3"/><rect x="840.5" y="240" width="150" height="22" fill="#8fc4ff"/><text class="m" x="847" y="256" fill="#0b1a24">UAP · inilebilir</text>
+<rect x="1067" y="25" width="106" height="106" fill="none" stroke="#ff9d8c" stroke-width="3"/><rect x="1065.5" y="131" width="150" height="22" fill="#ff9d8c"/><text class="m" x="1072" y="147" fill="#0b1a24">UAİ · inilebilir</text>
+<rect width="1280" height="400" fill="url(#fade)"/>
+<text class="t" x="56" y="176" font-size="76" font-weight="800" fill="#f4f7f2">Şahin Gözü</text>
+<text class="t" x="60" y="222" font-size="25" fill="#c3d3cd">İHA kamerasından tespit, konum ve eşleme</text>
+<text class="t" x="60" y="300" font-size="19" font-weight="600" fill="#7fe3c4">TEKNOFEST 2026 · Havacılıkta Yapay Zeka</text>
+<text class="t" x="60" y="328" font-size="19" fill="#c3d3cd">from Duzce import University</text>
+</g></svg>
