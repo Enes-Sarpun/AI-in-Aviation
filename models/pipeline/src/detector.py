@@ -15,8 +15,10 @@ from ultralytics import YOLO
 
 try:
     import config as C
+    from src.ego_motion import FlowGMC
 except ModuleNotFoundError:
     from .. import config as C
+    from .ego_motion import FlowGMC
 
 
 # COCO (80 sinif) -> yarisma sinifi eslemesi (yalnizca fallback modunda kullanilir)
@@ -64,6 +66,7 @@ class ObjectDetector:
             weights = C.FALLBACK_WEIGHTS
 
         self.model = YOLO(str(weights))
+        self.gmc = FlowGMC()   # BoT-SORT'un kamera telafisi (RAFT akisindan)
 
     def _map_class(self, raw_cls):
         """Ham model sinifini (yarisma_id, is_known) ciftine cevirir."""
@@ -76,11 +79,14 @@ class ObjectDetector:
             return raw_cls, True
         return -1, False
 
-    def track(self, frame):
+    def track(self, frame, ego=None):
         """
         Bir kare uzerinde tespit + BoT-SORT takibi yapar.
+        ego: EgoMotion (onceki kare -> bu kare). Verilirse iz konumlari
+             eslestirmeden once kamera hareketine gore duzeltilir.
         Donus: list[Detection]
         """
+        self.gmc.set(ego)
         results = self.model.track(
             source=frame,
             persist=True,
@@ -91,6 +97,9 @@ class ObjectDetector:
             device=self.device,
             verbose=False,
         )
+        # Takipci ilk track() cagrisinda olusur; ilk karede telafi zaten birim matristir.
+        for tracker in self.model.predictor.trackers:
+            tracker.gmc = self.gmc
         return self._parse(results)
 
     def detect(self, frame):

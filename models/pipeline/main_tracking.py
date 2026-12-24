@@ -10,10 +10,12 @@ Kullanim:
   python main_tracking.py --video "yol/video.mp4"          # video
   python main_tracking.py --frames "..." --send            # sunucuya da gonder
   python main_tracking.py --frames "..." --save out.json   # JSON'lari dosyaya yaz
+  python main_tracking.py --frames "..." --gt konum.csv    # Gorev 2 icin saglikli konumlar
 Argumansiz calistirilirsa ornek veri klasorunu otomatik dener.
 """
 import sys
 import io
+import csv
 import json
 import time
 import argparse
@@ -52,7 +54,17 @@ def extract_frame_id(path: Path, fallback_index: int, offset: int = 0) -> int:
     return fallback_index + offset
 
 
-def run_on_frames(folder, limit, send, save_path, frame_offset=0):
+def load_gt(path):
+    """
+    Konum bilgisinin saglikli oldugu kareler. CSV basliklari: frame_id,x,y,z (metre).
+    Dosyada olmayan kareler ORB-SLAM3 ile kestirilir.
+    """
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        return {int(r["frame_id"]): (float(r["x"]), float(r["y"]), float(r["z"]))
+                for r in csv.DictReader(f)}
+
+
+def run_on_frames(folder, limit, send, save_path, frame_offset=0, gt=None):
     paths = iter_frame_paths(folder, limit)
     if not paths:
         print(f"[HATA] {folder} icinde goruntu bulunamadi.")
@@ -69,10 +81,11 @@ def run_on_frames(folder, limit, send, save_path, frame_offset=0):
         fid = extract_frame_id(p, fallback_index=i, offset=frame_offset)
         t0 = time.time()
         if send:
-            payload, ok, info = proc.process_and_send(frame, frame_id=fid)
+            payload, ok, info = proc.process_and_send(frame, frame_id=fid,
+                                                      gt_position=(gt or {}).get(fid))
             send_note = f" | gonderim: {'OK' if ok else 'HATA'} ({info})"
         else:
-            payload = proc.process(frame, frame_id=fid)
+            payload = proc.process(frame, frame_id=fid, gt_position=(gt or {}).get(fid))
             send_note = ""
         dt = time.time() - t0
 
@@ -137,17 +150,20 @@ def main():
                     help="Dosya adindaki frame sayisina eklenecek offset. "
                          "Sunucu ID'leri farkli bir noktadan baslarsa kullan. "
                          "Dosya adinda sayi yoksa sirasal indekse eklenir.")
+    ap.add_argument("--gt", type=str, default=None,
+                    help="Saglikli konumlarin CSV dosyasi (frame_id,x,y,z); yalnizca --frames ile")
     args = ap.parse_args()
+    gt = load_gt(args.gt) if args.gt else None
 
     if args.video:
         run_on_video(args.video, args.limit, args.send, args.save)
     elif args.frames:
         run_on_frames(args.frames, args.limit, args.send, args.save,
-                      frame_offset=args.frame_offset)
+                      frame_offset=args.frame_offset, gt=gt)
     else:
         print(f"[BILGI] Argumansiz calistirildi, ornek klasor deneniyor:\n  {DEFAULT_FRAMES}")
         run_on_frames(DEFAULT_FRAMES, args.limit, args.send, args.save,
-                      frame_offset=args.frame_offset)
+                      frame_offset=args.frame_offset, gt=gt)
 
 
 if __name__ == "__main__":

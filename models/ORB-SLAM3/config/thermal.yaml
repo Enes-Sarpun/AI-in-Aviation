@@ -1,0 +1,38 @@
+%YAML:1.0
+# Termal kamera, 640x512
+# Kaynak: "Kalibrasyon Parametreleri/Kamera_Kalibrasyon_Parametreleri_2026.txt"
+File.version: "1.0"
+Camera.type: "PinHole"
+
+Camera1.fx: 731.7965
+Camera1.fy: 732.0172
+Camera1.cx: 319.2367
+Camera1.cy: 251.2424
+Camera1.k1: -0.3507
+Camera1.k2: 0.1137
+Camera1.p1: 0.0
+Camera1.p2: 0.0
+
+Camera.width: 640
+Camera.height: 512
+
+# Yarisma videosu: 5 dakika, 2250 kare
+Camera.fps: 7
+Camera.RGB: 0
+
+ORBextractor.nFeatures: 1500
+ORBextractor.scaleFactor: 1.2
+ORBextractor.nLevels: 8
+ORBextractor.iniThFAST: 12
+ORBextractor.minThFAST: 5
+
+Viewer.KeyFrameSize: 0.05
+Viewer.KeyFrameLineWidth: 1.0
+Viewer.GraphLineWidth: 0.9
+Viewer.PointSize: 2.0
+Viewer.CameraSize: 0.08
+Viewer.CameraLineWidth: 3.0
+Viewer.ViewpointX: 0.0
+Viewer.ViewpointY: -0.7
+Viewer.ViewpointZ: -3.5
+Viewer.ViewpointF: 500.0

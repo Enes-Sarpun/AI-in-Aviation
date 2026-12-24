@@ -52,8 +52,9 @@ DETECT_CONF = 0.25            # Tespit guven esigi
 DETECT_IOU = 0.7              # NMS IoU esigi
 DETECT_IMGSZ = 960            # Cikarim goruntu boyutu (kucuk/uzak hedefler icin yuksek)
 
-# BoT-SORT takip yapilandirmasi (ultralytics dahili)
-TRACKER_CFG = "botsort.yaml"
+# BoT-SORT takip yapilandirmasi. Kamera telafisi (GMC) ultralytics'in seyrek
+# yontemi yerine RAFT yogun akisindan gelir (src/ego_motion.py).
+TRACKER_CFG = str(PROJECT_ROOT / "botsort_raft.yaml")
 
 # ============================================================
 # RAFT (OPTIK AKIS) AYARLARI
@@ -63,6 +64,13 @@ TRACKER_CFG = "botsort.yaml"
 RAFT_SIZE = (520, 520)        # (yukseklik, genislik)
 
 # ============================================================
+# KAMERA HAREKETI (EGO-MOTION) KESTIRIMI
+# ============================================================
+EGO_GRID_STEP = 8             # akis alanindan her N pikselde bir nokta ornekle
+EGO_RANSAC_THRESH = 1.0       # RANSAC yeniden izdusum esigi (RAFT_SIZE olceginde piksel)
+EGO_MIN_INLIER_RATIO = 0.3    # altinda kalirsa medyan otelemeye dusulur
+
+# ============================================================
 # HAREKET ANALIZI ESIKLERI (motion_analyzer)
 # ============================================================
 # Nesnenin kendi akisi ile arka plan (kamera ego-hareketi) akisi arasindaki
@@ -70,13 +78,31 @@ RAFT_SIZE = (520, 520)        # (yukseklik, genislik)
 MOTION_RESIDUAL_THRESH = 1.5  # piksel/kare (RAFT_SIZE olceginde)
 
 # ============================================================
-# INIS ANALIZI ESIKLERI (landing_analyzer / PatchCore)
+# INIS ANALIZI ESIKLERI (landing_analyzer)
 # ============================================================
+# 1. asama - IoU denetimi: UAP/UAI kutusuyla IoU'su bu degeri ASAN bir engel
+# varsa alan inilemez. 0.0 = en kucuk cakisma bile yeterli.
+LANDING_OBSTACLE_CLASS_IDS = {0, 1}   # Tasit, Insan
+LANDING_OBSTACLE_IOU = 0.0
+
+# 2. asama - PatchCore: etiketsiz cisimler icin anomali tespiti.
 # PatchCore bellek bankasi dosyasi. Yoksa heuristik yedek devreye girer.
 PATCHCORE_BANK = PROJECT_ROOT / "weights" / "patchcore_bank.pt"
-PATCHCORE_THRESH = 0.5        # anomali skoru bu degerin ustunde -> inilemez
+PATCHCORE_THRESH = 0.5        # yedek esik; build_patchcore_bank.py kendi esigini bankaya yazar
 # Heuristik yedek esikleri (kenar/doku yogunlugu): yuzey ne kadar puruzluyse inilemez
 HEURISTIC_EDGE_THRESH = 0.08
+
+# ============================================================
+# POZISYON KESTIRIMI (GOREV 2 - ORB-SLAM3)
+# ============================================================
+# Dosyalar yoksa (models/ORB-SLAM3 derlenmemisse) asagidaki akis tabanli
+# kaba oteleme kestirimi kullanilir.
+SLAM_ROOT = PROJECT_ROOT.parent / "ORB-SLAM3"
+SLAM_BINARY = SLAM_ROOT / "build" / "mono_teknofest"
+SLAM_VOCABULARY = SLAM_ROOT / "third_party" / "ORB_SLAM3" / "Vocabulary" / "ORBvoc.txt"
+SLAM_SETTINGS = SLAM_ROOT / "config" / "rgb_1080p.yaml"   # rgb_4k.yaml | thermal.yaml
+SLAM_MIN_ALIGN_FRAMES = 30    # metreye cevirmek icin gereken en az saglikli kare
+SLAM_MIN_PLANARITY = 0.02     # yorunge bundan daha dogrusalsa donme belirsizdir
 
 # ============================================================
 # OTELEME (TRANSLATION) AYARLARI

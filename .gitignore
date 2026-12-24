@@ -35,6 +35,14 @@ venv*/
 **/Include/
 pyvenv.cfg
 
+# Windows buyuk/kucuk harf ayirmaz: ustteki Scripts/ ve Include/ kurallari
+# ORB-SLAM3 kaynaklarini gizlemesin
+!models/ORB-SLAM3/include/
+!models/ORB-SLAM3/scripts/
+
+# ── ORB-SLAM3 (scripts/setup.sh kurar) ──
+models/ORB-SLAM3/third_party/
+
 # ── Python cache ──
 __pycache__/
 *.py[cod]

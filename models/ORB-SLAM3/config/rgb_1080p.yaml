@@ -1,0 +1,41 @@
+%YAML:1.0
+# RGB kamera, 1920x1080
+# Kaynak: "Kalibrasyon Parametreleri/Kamera_Kalibrasyon_Parametreleri_2026.txt"
+File.version: "1.0"
+Camera.type: "PinHole"
+
+Camera1.fx: 1389.7
+Camera1.fy: 1387.1
+Camera1.cx: 954.007
+Camera1.cy: 558.896
+Camera1.k1: 0.1378
+Camera1.k2: -0.2564
+Camera1.p1: 0.0
+Camera1.p2: 0.0
+
+Camera.width: 1920
+Camera.height: 1080
+
+Camera.newWidth: 960
+Camera.newHeight: 540
+
+# Yarisma videosu: 5 dakika, 2250 kare
+Camera.fps: 7
+Camera.RGB: 0
+
+ORBextractor.nFeatures: 2000
+ORBextractor.scaleFactor: 1.2
+ORBextractor.nLevels: 8
+ORBextractor.iniThFAST: 20
+ORBextractor.minThFAST: 7
+
+Viewer.KeyFrameSize: 0.05
+Viewer.KeyFrameLineWidth: 1.0
+Viewer.GraphLineWidth: 0.9
+Viewer.PointSize: 2.0
+Viewer.CameraSize: 0.08
+Viewer.CameraLineWidth: 3.0
+Viewer.ViewpointX: 0.0
+Viewer.ViewpointY: -0.7
+Viewer.ViewpointZ: -3.5
+Viewer.ViewpointF: 500.0
