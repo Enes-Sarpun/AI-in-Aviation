@@ -2,16 +2,24 @@
 TEKNOFEST Birinci Gorev - Veri hazirlama.
 
 'Sample Train Datasets' (Pascal VOC XML) -> YOLO TXT formatina cevirir,
-train/val olarak boler ve data.yaml uretir.
+%70 egitim / %15 dogrulama / %15 test olarak boler ve data.yaml uretir.
 
 - Siniflar: Tasit=0, Insan=1, UAP=2, UAI=3  (pipeline config'i ile birebir)
 - XML etiket adlari: Tasit, Insan, UAP, UAI (UTF-8 Turkce)
 - Boyut fallback: <size> blogu eksik/sifirsa cv2 ile gercek boyut okunur.
-- Stratified bolme: val setinin 4 sinifi da icermesini saglar.
+- Stratified bolme: val ve test setlerinin 4 sinifi da icermesini saglar.
+- --augmented: Albumentations ciktilarini da ekler. Hava kosulu donusumleri
+  geometriyi degistirmedigi icin orijinal karenin etiketi kullanilir; bir karenin
+  tum kopyalari orijinaliyle AYNI bolume gider (bolumler arasi sizinti olmaz).
 - UAP/UAI icin XML attribute'larindan 'Inilebilir' bilgisi de loglanir.
+
+Kullanim:
+  python prepare_dataset.py
+  python prepare_dataset.py --augmented ../Albumentations/data/augmented
 """
 import re
 import shutil
+import argparse
 import random
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -38,9 +46,66 @@ CLASS_NAMES = {0: "Tasit", 1: "Insan", 2: "UAP", 3: "UAI"}
 # Nadir sinif uyari esigi (egitim setinde bu sayinin altindaysa uyar)
 MIN_INSTANCES_WARN = 50
 VAL_RATIO = 0.15
+TEST_RATIO = 0.15
+SPLITS = ("train", "val", "test")
 IMG_EXTS = {".webp", ".png", ".jpg", ".jpeg", ".bmp"}
 
+# albumentation.py'nin urettigi ad: <orijinal>_<hava>_<siddet>[_<kopya>]
+AUG_NAME = re.compile(r"^(.+)_(?:snowy|rainy|dark|foggy)_(?:low|medium|high)(?:_\d+)?$")
+
 random.seed(42)
+
+
+def find_images():
+    """Donus: {dosya adi (uzantisiz): yol}"""
+    return {p.stem: p for p in sorted(IMG_DIR.glob("*")) if p.suffix.lower() in IMG_EXTS}
+
+
+def find_augmented(folder):
+    """Donus: {orijinal kare adi: [artirilmis goruntu yollari]}"""
+    out = defaultdict(dict)
+    for p in sorted(Path(folder).rglob("*")):
+        m = AUG_NAME.match(p.stem) if p.suffix.lower() in IMG_EXTS else None
+        if m:
+            out[m.group(1)][p.stem] = p   # ayni ad tekrar ederse en yeni calistirma kalir
+    return {k: list(v.values()) for k, v in out.items()}
+
+
+def split_samples(samples):
+    """
+    Kareleri %70/%15/%15 boler. En nadir siniftan baslayarak her sinifin val ve
+    test payi doldurulur, kalan yerler rastgele tamamlanir.
+    samples: [(stem, ..., cls_ids), ...]  -- cls_ids 4. indekste
+    Donus: {stem: "train" | "val" | "test"}
+    """
+    target = {"val": round(len(samples) * VAL_RATIO), "test": round(len(samples) * TEST_RATIO)}
+    ratio = {"val": VAL_RATIO, "test": TEST_RATIO}
+    assigned, size = {}, Counter()
+    pool = list(samples)
+    random.shuffle(pool)
+
+    freq = Counter(c for s in samples for c in s[4])
+    for cid in sorted(freq, key=freq.get):
+        members = [s[0] for s in pool if cid in s[4]]
+        for split in ("val", "test"):
+            have = sum(assigned.get(m) == split for m in members)
+            need = max(1, round(len(members) * ratio[split])) - have
+            for m in members:
+                if need <= 0 or size[split] >= target[split]:
+                    break
+                if m not in assigned:
+                    assigned[m] = split
+                    size[split] += 1
+                    need -= 1
+
+    for split in ("val", "test"):
+        for s in pool:
+            if size[split] >= target[split]:
+                break
+            if s[0] not in assigned:
+                assigned[s[0]] = split
+                size[split] += 1
+    return {s[0]: assigned.get(s[0], "train") for s in samples}
 
 
 def _normalize_label(text: str) -> str:
@@ -126,14 +191,13 @@ def convert(xml_path, img_w, img_h):
 
 
 def main():
-    # --- Goruntu dosyalarini tara (birden fazla uzantı destekle) ---
-    images = {}
-    for ext in IMG_EXTS:
-        for p in IMG_DIR.glob(f"*{ext}"):
-            images[p.stem] = p
-        for p in IMG_DIR.glob(f"*{ext.upper()}"):
-            images[p.stem] = p
+    ap = argparse.ArgumentParser(description="VOC XML -> YOLO veri seti hazirlayici")
+    ap.add_argument("--augmented", default=None,
+                    help="albumentation.py cikti klasoru (istege bagli)")
+    args = ap.parse_args()
 
+    images = find_images()
+    augmented = find_augmented(args.augmented) if args.augmented else {}
     xmls = sorted(ANN_DIR.glob("*.xml"))
     print(f"Goruntu: {len(images)} | XML: {len(xmls)}")
 
@@ -187,35 +251,25 @@ def main():
         print("[HATA] Hicbir eslesme bulunamadi! ANN_DIR ve IMG_DIR yollarini kontrol edin.")
         return
 
-    # --- Stratified bolme: nadir siniflar (UAP/UAI) val'da da gorunsun ---
-    by_class = defaultdict(list)
-    for s in samples:
-        for cid in s[4]:  # cls_ids
-            by_class[cid].append(s)
-
-    val_stems = set()
-    for cid in range(4):
-        cls_samples = list({s[0]: s for s in by_class[cid]}.values())
-        n_val = max(1, int(len(cls_samples) * VAL_RATIO))
-        random.shuffle(cls_samples)
-        for s in cls_samples[:n_val]:
-            val_stems.add(s[0])
-
-    print(f"train: {len(samples) - len(val_stems)} | val: {len(val_stems)}")
+    # --- Stratified bolme: nadir siniflar (UAP/UAI) val ve test'te de gorunsun ---
+    split_of = split_samples(samples)
+    sizes = Counter(split_of.values())
+    print(" | ".join(f"{s}: {sizes[s]}" for s in SPLITS) + "  (orijinal kare)")
 
     # --- Cikti klasorlerini olustur ---
     if OUT.exists():
         shutil.rmtree(OUT)
-    for split in ("train", "val"):
+    for split in SPLITS:
         (OUT / split / "images").mkdir(parents=True, exist_ok=True)
         (OUT / split / "labels").mkdir(parents=True, exist_ok=True)
 
-    totals = {"train": Counter(), "val": Counter()}
+    totals = {s: Counter() for s in SPLITS}
+    n_images = Counter()
     unknown_total = 0
     landable_total = Counter()  # {True: N, False: N}
 
     for (stem, img_path, xml_path, _, cls_ids, img_w, img_h) in samples:
-        split = "val" if stem in val_stems else "train"
+        split = split_of[stem]
         lines, counts, unknown, lf = convert(xml_path, img_w, img_h)
         unknown_total += unknown
         for v in lf.values():
@@ -224,13 +278,18 @@ def main():
         if not lines:
             continue
 
-        shutil.copy2(img_path, OUT / split / "images" / img_path.name)
-        (OUT / split / "labels" / f"{stem}.txt").write_text("\n".join(lines), encoding="utf-8")
-        totals[split] += counts
+        for src in [img_path, *augmented.get(stem, [])]:
+            shutil.copy2(src, OUT / split / "images" / src.name)
+            (OUT / split / "labels" / f"{src.stem}.txt").write_text(
+                "\n".join(lines), encoding="utf-8")
+            totals[split] += counts
+            n_images[split] += 1
 
     # --- Istatistikler ---
+    print("\nToplam goruntu (artirilmislar dahil): "
+          + " | ".join(f"{s}: {n_images[s]}" for s in SPLITS))
     print("\nSinif dagilimi (nesne sayisi):")
-    for split in ("train", "val"):
+    for split in SPLITS:
         dist = {CLASS_NAMES[k]: totals[split].get(k, 0) for k in range(4)}
         print(f"  {split}: {dist}")
 
@@ -239,7 +298,7 @@ def main():
         n = totals["train"].get(cid, 0)
         if n < MIN_INSTANCES_WARN:
             print(f"[UYARI] '{CLASS_NAMES[cid]}' egitim setinde CALISMAYLA: {n} ornek "
-                  f"(< {MIN_INSTANCES_WARN}). Sinif agirlandirmasi (cls_pw) onerilir.")
+                  f"(< {MIN_INSTANCES_WARN}). Sinif agirlandirmasi (train.py --cls_pw) onerilir.")
 
     if unknown_total:
         print(f"[UYARI] {unknown_total} bilinmeyen etiketli nesne atlandi.")
@@ -249,10 +308,12 @@ def main():
               f"Evet={landable_total[True]}, Hayir={landable_total[False]}")
 
     # --- data.yaml ---
+    # "path" yazilmaz: ultralytics yollari data.yaml'in bulundugu klasore gore cozer,
+    # boylece dosya her bilgisayarda degistirilmeden calisir.
     cfg = {
-        "path":  str(OUT.resolve()),
-        "train": "train/images",
-        "val":   "val/images",
+        "train": "dataset/train/images",
+        "val":   "dataset/val/images",
+        "test":  "dataset/test/images",
         "nc":    4,
         "names": CLASS_NAMES,
     }

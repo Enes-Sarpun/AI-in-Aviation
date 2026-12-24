@@ -71,7 +71,7 @@ class Albumentation:
 
     @staticmethod
     def augment_dataset(input_dir, output_dir, weather_types, severities, copies=1):
-        exts = ('.jpg', '.jpeg', '.png', '.bmp')
+        exts = ('.jpg', '.jpeg', '.png', '.bmp', '.webp')
         input_path = Path(input_dir)
         output_path = Path(output_dir)
         if not input_path.exists():
@@ -80,7 +80,9 @@ class Albumentation:
         output_path.mkdir(parents=True, exist_ok=True)
 
         # Girdideki tüm uygun uzantılı dosyaları bul
-        image_files = [f for f in input_path.rglob('*') if f.is_file() and f.suffix.lower() in exts]
+        # Çıktı klasörü girdinin içindeyse önceki çıktıları tekrar artırma
+        image_files = [f for f in input_path.rglob('*') if f.is_file() and f.suffix.lower() in exts
+                       and output_path.resolve() not in f.resolve().parents]
 
         if not image_files:
             print(f"'{input_dir}' içinde uygun formatta görüntü bulunamadı!")
